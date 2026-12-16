@@ -1,0 +1,18 @@
+{
+  "name": "Mental Health Site (PHP + MariaDB)",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "web",
+  "runServices": ["web", "db", "phpmyadmin"],
+  "workspaceFolder": "/var/www/html",
+  "overrideCommand": false,
+  "forwardPorts": [80, "phpmyadmin:80"],
+  "portsAttributes": {
+    "80": { "label": "Website", "onAutoForward": "openBrowser" },
+    "phpmyadmin:80": { "label": "phpMyAdmin", "onAutoForward": "notify" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["bmewburn.vscode-intelephense-client"]
+    }
+  }
+}

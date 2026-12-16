@@ -58,9 +58,10 @@ if(!empty($row)){
 	$_SESSION['names'] = $fname." ".$lname;
 
 echo"<script> window.alert('Login successful!');
-		window.location.href = 'home.php'; 
+		window.location.href = 'home.php';
 
 		</script>";
+	exit; // stop here so the admin login check below doesn't override this redirect
 	}
 
 else{
@@ -127,9 +128,10 @@ if(!empty($row)){
 	$_SESSION['names'] = $fname." ".$lname;
 
 echo"<script> window.alert('Login successful!');
-		window.location.href = 'dashboard.php'; 
+		window.location.href = 'dashboard.php';
 
 		</script>";
+	exit;
 	}
 
 else{
