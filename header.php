@@ -18,8 +18,8 @@ if (isset($_SESSION['login']) && isset($_SESSION['id'])){
 
 else{
 
-	echo "<script> window.location.href = 'login.php';
-	</script>";
+	header("Location: login.php");
+	exit;
 
 }
 
@@ -30,10 +30,17 @@ if (isset($_GET['delete_id'])) {
 
 	$ext = explode("-", $del_id);
 
-	$id = $ext[0];
-	$table =$ext[01];
+	$id = (int) $ext[0];
+	$table = $ext[1] ?? '';
 
-	$del_sql = $connection->query("DELETE FROM $table WHERE id = '$id'");
+	// only these tables can be deleted from, so the URL can't target anything else
+	$allowed = ['users', 'rcenters', 'psychiatrists'];
+	$del_sql = false;
+	if (in_array($table, $allowed, true)) {
+		$stmt = $connection->prepare("DELETE FROM `$table` WHERE id = ?");
+		$stmt->bind_param("i", $id);
+		$del_sql = $stmt->execute();
+	}
 
 	if ($del_sql === true) {
 		echo"<script> window.alert('User data deleted successfully!');

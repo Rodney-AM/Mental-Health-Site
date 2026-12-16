@@ -93,3 +93,18 @@ INSERT INTO rcenters (rnames, contact, email, dol, address) VALUES
 INSERT INTO psychiatrists (names, contact, email, gender, rcenter, expertise, location) VALUES
 ('Dr. A. Example', '0700000201', 'a.example@example.com', 'Female', 'Hope Recovery Centre', 'Clinical psychiatry', 'Kampala'),
 ('Dr. B. Example', '0700000202', 'b.example@example.com', 'Male', 'Serenity Wellness', 'Addiction', 'Jinja');
+
+-- Appointment requests (requestappointment.php)
+CREATE TABLE IF NOT EXISTS appointments (
+  id         INT AUTO_INCREMENT PRIMARY KEY,
+  fname      VARCHAR(100),
+  lname      VARCHAR(100),
+  contact    VARCHAR(30),
+  email      VARCHAR(150),
+  gender     VARCHAR(20),
+  dob        DATE NULL,
+  appt_date  DATE,
+  appt_time  TIME,
+  reason     TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

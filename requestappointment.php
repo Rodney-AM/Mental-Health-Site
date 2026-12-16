@@ -96,7 +96,7 @@
                         
                         <div class="form-group">
 								<label>Date</label><br>
-								<input type="date" name="dob" class="form-control" id="dob" onblur="ValidateDOB();" placeholder="dd/mm/yyyy" required>
+								<input type="date" name="date" class="form-control" id="date" required>
 								<span id="dob_err"></span>
 							</div>
 

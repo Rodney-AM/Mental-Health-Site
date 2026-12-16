@@ -15,9 +15,15 @@
 
 				<?php
 
-				$id = $_GET['id'];
-				$sql = mysqli_query($connection, "SELECT * FROM users WHERE id = '$id' ");
-				$row = mysqli_fetch_array($sql, MYSQLI_ASSOC);
+				$id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+				$stmt = $connection->prepare("SELECT * FROM users WHERE id = ?");
+				$stmt->bind_param("i", $id);
+				$stmt->execute();
+				$row = $stmt->get_result()->fetch_assoc();
+				if (!$row) {
+					echo "<script>window.location.href = 'users.php';</script>";
+					exit;
+				}
 
 
 				?>
